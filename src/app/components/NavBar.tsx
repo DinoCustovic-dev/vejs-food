@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FaBars, FaShoppingCart } from 'react-icons/fa';
 
-import { useCart } from '@/context/CartContext';
+import { featureFlags } from '@/constant/config';
 
 import CartModal from './CartModal';
 import MenuDrawer from './MenuDrawer';
@@ -19,7 +19,7 @@ const NavBar = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  const { isCartEnabled } = useCart();
+  const isCartEnabled = featureFlags.cart;
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
@@ -160,7 +160,7 @@ const NavBar = () => {
       </nav>
 
       {/* Modali */}
-      <CartModal isOpen={isCartOpen} onClose={toggleCart} />
+      {isCartEnabled && <CartModal isOpen={isCartOpen} onClose={toggleCart} />}
       <MenuDrawer isOpen={isDrawerOpen} onClose={toggleDrawer} />
     </>
   );

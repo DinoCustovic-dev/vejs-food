@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import React from 'react';
 
+import { featureFlags } from '@/constant/config';
 import { useCart } from '@/context/CartContext';
 
 import { Product } from '@/types/types';
@@ -20,11 +21,13 @@ const ProductCard: React.FC<ProductCardProps> = ({
   title,
   description,
   price,
-  addons = ['Ketchup', 'Salad'], // 👈 Default prilozi
+  addons = ['Ketchup', 'Salat'], // 👈 Default prilozi
 }) => {
-  const { addToCart, isCartEnabled } = useCart();
+  const { addToCart } = useCart();
+  const isCartEnabled = featureFlags.cart;
 
   const handleAddToCart = () => {
+    if (!isCartEnabled) return;
     const product: Product = {
       id: crypto.randomUUID(), // Generiše unikatan ID
       title,

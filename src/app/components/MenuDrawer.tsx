@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 
+import { featureFlags } from '@/constant/config';
 import { useCart } from '@/context/CartContext';
 
 import CartModal from './CartModal';
@@ -14,9 +15,9 @@ interface MenuDrawerProps {
 }
 
 const defaultAddons = [
-  'Kečap',
+  'Ketchup',
   'Majoneza',
-  'Sos',
+  'Senf',
   'Ljuti sos',
   'Luk',
   'Salata',
@@ -25,8 +26,10 @@ const defaultAddons = [
 const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
   const { addToCart } = useCart();
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const isCartEnabled = featureFlags.cart;
 
   const handleAddToCart = (item: Product) => {
+    if (!isCartEnabled) return;
     addToCart(item);
     setIsCartOpen(true);
   };
@@ -253,7 +256,9 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
         </div>
       </div>
 
-      <CartModal isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      {isCartEnabled && (
+        <CartModal isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      )}
     </>
   );
 };
