@@ -1,42 +1,114 @@
 'use client';
 
-import React, { useState } from 'react';
-
-import MenuDrawer from './MenuDrawer';
-import NavBar from './NavBar';
+import React from 'react';
 
 const HeroSection = () => {
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const toggleDrawer = () => setIsDrawerOpen((prev) => !prev);
-
   return (
     <div
-      className='relative h-screen bg-cover bg-center'
-      style={{ backgroundImage: 'url(/images/vejs-slianpr4.jpeg)' }}
+      className='relative h-screen bg-cover bg-center bg-no-repeat'
+      style={{
+        backgroundImage: 'url(/images/vejs-slianpr4.jpeg)',
+      }}
     >
-      <div className='flex flex-col h-full bg-black bg-opacity-50'>
-        <NavBar />
+      {/* Overlay */}
+      <div className='absolute inset-0 bg-black bg-opacity-50'></div>
 
+      {/* Content */}
+      <div className='relative z-10 flex flex-col h-full bg-gradient-to-b from-transparent to-black bg-opacity-30'>
+        {/* Navigation */}
+        <nav className='flex justify-between items-center px-6 py-4 bg-gradient-to-r from-stone-800/90 to-stone-600/90 text-white shadow-lg backdrop-blur-sm'>
+          <div className='text-2xl font-bold tracking-wider'>Vejs</div>
+          <ul className='hidden md:flex space-x-8 items-center'>
+            <li>
+              <a
+                href='#home'
+                className='hover:text-yellow-400 transition-colors duration-300'
+              >
+                Početna
+              </a>
+            </li>
+            <li>
+              <a
+                href='#menu'
+                className='hover:text-yellow-400 transition-colors duration-300'
+              >
+                Proizvodi
+              </a>
+            </li>
+            <li>
+              <a
+                href='#gallery'
+                className='hover:text-yellow-400 transition-colors duration-300'
+              >
+                Galerija
+              </a>
+            </li>
+            <li>
+              <a
+                href='#contact'
+                className='hover:text-yellow-400 transition-colors duration-300'
+              >
+                Kontakt
+              </a>
+            </li>
+            <li>
+              <button className='bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg transition-colors duration-300 font-medium'>
+                Jelovnik
+              </button>
+            </li>
+          </ul>
+          <div className='flex items-center md:hidden space-x-4'>
+            <button className='hover:text-yellow-400 transition-colors duration-300'>
+              <svg
+                stroke='currentColor'
+                fill='currentColor'
+                strokeWidth='0'
+                viewBox='0 0 448 512'
+                className='text-2xl'
+                height='1em'
+                width='1em'
+                xmlns='http://www.w3.org/2000/svg'
+              >
+                <path d='M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z'></path>
+              </svg>
+            </button>
+          </div>
+        </nav>
+
+        {/* Hero Content */}
         <div className='flex-grow flex flex-col justify-center items-center text-center px-4 text-white'>
-          <h1 className='text-4xl md:text-6xl font-bold mb-6'>
-            Vejs pite od 1983
-          </h1>
-          <p className='text-xl md:text-2xl mb-8'>
-            Pite, roštilj i doneri na jednom mjestu
-          </p>
+          <div className='max-w-4xl mx-auto'>
+            <h1 className='text-5xl md:text-7xl font-bold mb-6 leading-tight'>
+              <span className='text-yellow-400'>Vejs</span> Pite
+            </h1>
+            <h2 className='text-3xl md:text-5xl font-bold mb-4'>
+              Od 1983. godine
+            </h2>
+            <p className='text-xl md:text-2xl mb-8 text-gray-200 leading-relaxed'>
+              Pite, roštilj i doneri na jednom mjestu.
+              <br className='hidden md:block' />
+              Autentični ukusi Bosne i Hercegovine.
+            </p>
 
-          {/* Ostavljeno samo dugme "Jelovnik" koje otvara MenuDrawer */}
-          <button
-            onClick={toggleDrawer}
-            className='bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded inline-block'
-          >
-            Jelovnik
-          </button>
+            {/* Call to Action Buttons */}
+            <div className='flex flex-col sm:flex-row gap-4 justify-center items-center'>
+              <button className='bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl'>
+                Pogledajte Jelovnik
+              </button>
+              <button className='bg-transparent hover:bg-white hover:text-black text-white font-bold py-4 px-8 rounded-full text-lg border-2 border-white transition-all duration-300 transform hover:scale-105'>
+                Kontaktirajte Nas
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className='absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce'>
+          <div className='w-6 h-10 border-2 border-white rounded-full flex justify-center'>
+            <div className='w-1 h-3 bg-white rounded-full mt-2 animate-pulse'></div>
+          </div>
         </div>
       </div>
-
-      {/* MenuDrawer za pregled svih jela */}
-      <MenuDrawer isOpen={isDrawerOpen} onClose={toggleDrawer} />
     </div>
   );
 };

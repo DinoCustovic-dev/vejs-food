@@ -1,32 +1,124 @@
+'use client';
+
 import Image from 'next/image';
 import React from 'react';
 
-const images = [
-  '/images/vejs-slikanpr1.jpeg',
-  '/images/vejs-slikanpr2.jpeg',
-  '/images/vejs-slikanpr3.jpeg',
-  '/images/vejs-slianpr4.jpeg',
-];
-
 const Gallery = () => {
+  const galleryImages = [
+    {
+      src: '/images/slikamenu1.jpg',
+      alt: 'Ćevapi sa Roštilja',
+      title: 'Ćevapi sa Roštilja',
+    },
+    {
+      src: '/images/slikamenu2.jpeg',
+      alt: 'Pileći Fileti',
+      title: 'Pileći Fileti',
+    },
+    {
+      src: '/images/slikamenu3.jpg',
+      alt: 'Pljeskavica',
+      title: 'Pljeskavica',
+    },
+    {
+      src: '/images/slikamenu4.jpeg',
+      alt: 'Burek sa Mesom',
+      title: 'Burek sa Mesom',
+    },
+    {
+      src: '/images/slikamenu5.jpg',
+      alt: 'Sirnica',
+      title: 'Sirnica',
+    },
+    {
+      src: '/images/vejs-slika1-strktur.jpeg',
+      alt: 'Zeljanica',
+      title: 'Zeljanica',
+    },
+    {
+      src: '/images/vejs-slika2-struktt.jpeg',
+      alt: 'Doner sa Piletinom',
+      title: 'Doner sa Piletinom',
+    },
+    {
+      src: '/images/vejs-slika3-strukt.jpeg',
+      alt: 'Doner sa Junetinom',
+      title: 'Doner sa Junetinom',
+    },
+    {
+      src: '/images/vejs-slika4-strukt.jpeg',
+      alt: 'Doner Mix',
+      title: 'Doner Mix',
+    },
+    {
+      src: '/images/vejs-slika5-strukt.jpeg',
+      alt: 'Pomfrit',
+      title: 'Pomfrit',
+    },
+    {
+      src: '/images/vejs-slika6-strukt.jpeg',
+      alt: 'Domaća Salata',
+      title: 'Domaća Salata',
+    },
+    {
+      src: '/images/vejs-slika7-strukt.jpeg',
+      alt: 'Kajmak',
+      title: 'Kajmak',
+    },
+  ];
+
   return (
-    <section id='gallery' className='p-8'>
-      <h2 className='text-3xl font-bold text-center mb-6'>Galerija</h2>
-      <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4'>
-        {images.map((src, index) => (
-          <div
-            key={index}
-            className='overflow-hidden rounded-lg shadow-lg transform hover:scale-105 transition duration-300'
-          >
-            <Image
-              src={src}
-              alt={`Gallery image ${index + 1}`}
-              width={400}
-              height={300}
-              className='object-cover w-full h-48'
-            />
-          </div>
-        ))}
+    <section
+      id='gallery'
+      className='py-16 bg-gradient-to-br from-orange-900 via-red-800 to-red-900'
+    >
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <div className='text-center mb-16'>
+          <h2 className='text-4xl md:text-5xl font-bold text-white mb-4'>
+            Galerija Naših Jela
+          </h2>
+          <p className='text-xl text-orange-100 max-w-3xl mx-auto'>
+            Pogledajte kako izgledaju naša jela pripremljena sa ljubavlju i
+            pažljivošću
+          </p>
+        </div>
+
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'>
+          {galleryImages.map((image, index) => (
+            <div
+              key={index}
+              className='group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2'
+            >
+              <div className='relative h-64 overflow-hidden'>
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  className='object-cover group-hover:scale-110 transition-transform duration-500'
+                  sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw'
+                />
+                {/* Overlay with title */}
+                <div className='absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-end'>
+                  <div className='w-full p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300'>
+                    <h3 className='text-white font-bold text-lg text-center'>
+                      {image.title}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Call to Action */}
+        <div className='text-center mt-16'>
+          <p className='text-orange-100 text-lg mb-6'>
+            Želite li da probate naša jela?
+          </p>
+          <button className='bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-colors duration-300 shadow-lg hover:shadow-xl'>
+            Naručite Sada
+          </button>
+        </div>
       </div>
     </section>
   );

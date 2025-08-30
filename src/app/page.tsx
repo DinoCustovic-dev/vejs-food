@@ -23,33 +23,163 @@ export default function HomePage() {
   const content = (
     <>
       <HeroSection />
-      <section id='menu' className='p-8 grid grid-cols-1 md:grid-cols-3 gap-6'>
-        <ProductCard
-          image='/images/vejs-slikanpr2.jpeg'
-          title='Piletina sa salatom'
-          description='Sveža piletina sa kukuruzom i prelivom.'
-          price={10}
-        />
-        <ProductCard
-          image='/images/vejs-slikanpr1.jpeg'
-          title='Doner'
-          description='Ukusni doner sa specijalnim sosom.'
-          price={8}
-        />
-        <ProductCard
-          image='/images/vejs-slikanpr3.jpeg'
-          title='Specijalitet sa roštilja'
-          description='Roštilj mix sa prilozima.'
-          price={15}
-        />
+
+      {/* Modern Menu Section - Updated colors to match food images */}
+      <section
+        id='menu'
+        className='py-16 bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50'
+      >
+        <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+          <div className='text-center mb-16'>
+            <h2 className='text-4xl md:text-5xl font-bold text-orange-900 mb-4'>
+              Naš Jelovnik
+            </h2>
+            <p className='text-xl text-orange-700 max-w-3xl mx-auto'>
+              Otkrijte autentične ukuse Bosne i Hercegovine. Svako jelo je
+              pripremljeno sa ljubavlju i tradicijom.
+            </p>
+          </div>
+
+          {/* Menu Categories */}
+          <div className='space-y-20'>
+            {/* Jela sa Roštilja */}
+            <div className='menu-category'>
+              <div className='text-center mb-12'>
+                <h3 className='text-3xl font-bold text-orange-800 mb-2'>
+                  Jela sa Roštilja
+                </h3>
+                <div className='w-24 h-1 bg-orange-500 mx-auto rounded-full shadow-lg'></div>
+              </div>
+              <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
+                <ProductCard
+                  image='/images/slikamenu1.jpg'
+                  title='Ćevapi sa Roštilja'
+                  description='Autentični ćevapi sa roštilja, pripremljeni po tradicionalnoj recepturi. Serviraju se sa lukom i domaćim lepinjama.'
+                  price={12.5}
+                  addons={['Luk', 'Lepinja', 'Kajmak', 'Ajvar']}
+                />
+                <ProductCard
+                  image='/images/slikamenu2.jpeg'
+                  title='Pileći Fileti'
+                  description='Sveži pileći fileti marinirani u posebnim začinima i pečeni na roštilju. Idealno za ljubitelje lake hrane.'
+                  price={14.0}
+                  addons={['Pomfrit', 'Salata', 'Sos po izboru']}
+                />
+                <ProductCard
+                  image='/images/slikamenu3.jpg'
+                  title='Pljeskavica'
+                  description='Velika pljeskavica od junetine sa roštilja, servirana sa svežim povrćem i domaćim lepinjama.'
+                  price={15.5}
+                  addons={['Luk', 'Salata', 'Kajmak', 'Ajvar']}
+                />
+              </div>
+            </div>
+
+            {/* Pite */}
+            <div className='menu-category'>
+              <div className='text-center mb-12'>
+                <h3 className='text-3xl font-bold text-amber-800 mb-2'>
+                  Tradicionalne Pite
+                </h3>
+                <div className='w-24 h-1 bg-amber-500 mx-auto rounded-full shadow-lg'></div>
+              </div>
+              <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
+                <ProductCard
+                  image='/images/slikamenu4.jpeg'
+                  title='Burek sa Mesom'
+                  description='Tradicionalni burek sa svežim mesom, pripremljen po staroj recepturi. Kora je tanka i hrskava, a meso sočno.'
+                  price={18.0}
+                  addons={['Jogurt', 'Kajmak']}
+                />
+                <ProductCard
+                  image='/images/slikamenu5.jpg'
+                  title='Sirnica'
+                  description='Klasik bosanske kuhinje - pita sa sirom. Savršeno balansirana između slatkog i slanog ukusa.'
+                  price={16.0}
+                  addons={['Jogurt', 'Kajmak']}
+                />
+                <ProductCard
+                  image='/images/vejs-slika1-strktur.jpeg'
+                  title='Zeljanica'
+                  description='Pita sa zeljem, pripremljena sa domaćim zeljem i začinima. Idealna za vegetarijance i ljubitelje prirodnih ukusa.'
+                  price={16.0}
+                  addons={['Jogurt', 'Kajmak']}
+                />
+              </div>
+            </div>
+
+            {/* Doneri */}
+            <div className='menu-category'>
+              <div className='text-center mb-12'>
+                <h3 className='text-3xl font-bold text-red-800 mb-2'>Doneri</h3>
+                <div className='w-24 h-1 bg-red-500 mx-auto rounded-full shadow-lg'></div>
+              </div>
+              <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
+                <ProductCard
+                  image='/images/vejs-slika2-struktt.jpeg'
+                  title='Doner sa Piletinom'
+                  description='Sveži doner sa pilećim mesom, povrćem i posebnim sosom. Servira se u lepinji ili kao obrok.'
+                  price={13.5}
+                  addons={['Pomfrit', 'Salata', 'Sos po izboru']}
+                />
+                <ProductCard
+                  image='/images/vejs-slika3-strukt.jpeg'
+                  title='Doner sa Junetinom'
+                  description='Tradicionalni doner sa junetinom, mariniran u posebnim začinima. Savršen za brzu hranu sa ukusom.'
+                  price={14.5}
+                  addons={['Pomfrit', 'Salata', 'Sos po izboru']}
+                />
+                <ProductCard
+                  image='/images/vejs-slika4-strukt.jpeg'
+                  title='Doner Mix'
+                  description='Kombinacija piletine i junetine u jednom doneru. Idealno za one koji žele da probaju oba ukusa.'
+                  price={15.0}
+                  addons={['Pomfrit', 'Salata', 'Sos po izboru']}
+                />
+              </div>
+            </div>
+
+            {/* Dodatni Prilozi */}
+            <div className='menu-category'>
+              <div className='text-center mb-12'>
+                <h3 className='text-3xl font-bold text-green-800 mb-2'>
+                  Dodatni Prilozi
+                </h3>
+                <div className='w-24 h-1 bg-green-500 mx-auto rounded-full shadow-lg'></div>
+              </div>
+              <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
+                <ProductCard
+                  image='/images/vejs-slika5-strukt.jpeg'
+                  title='Pomfrit'
+                  description='Hrskavi pomfrit pripremljen od svežeg krompira. Servira se sa solju i začinima.'
+                  price={4.5}
+                  addons={['Kecap', 'Majoneza', 'Senf']}
+                />
+                <ProductCard
+                  image='/images/vejs-slika6-strukt.jpeg'
+                  title='Domaća Salata'
+                  description='Sveža salata od domaćeg povrća sa posebnim prelivom. Idealna kao prilog ili samostalno jelo.'
+                  price={3.5}
+                  addons={['Maslinovo ulje', 'Limun', 'Začini']}
+                />
+                <ProductCard
+                  image='/images/vejs-slika7-strukt.jpeg'
+                  title='Kajmak'
+                  description='Domaći kajmak pripremljen po tradicionalnoj recepturi. Savršen prilog za pite i roštilj.'
+                  price={2.5}
+                  addons={['Svež', 'Tradicionalan']}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
+
       <Gallery />
       <ContactForm />
       <Footer />
     </>
   );
 
-  return (
-    <>{featureFlags.cart ? <CartProvider>{content}</CartProvider> : content}</>
-  );
+  return featureFlags.cart ? <CartProvider>{content}</CartProvider> : content;
 }
