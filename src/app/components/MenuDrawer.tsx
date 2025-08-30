@@ -3,9 +3,6 @@
 import React, { useState } from 'react';
 
 import { featureFlags } from '@/constant/config';
-import { useCart } from '@/context/CartContext';
-
-import CartModal from './CartModal';
 
 import { Product } from '@/types/types';
 
@@ -24,14 +21,16 @@ const defaultAddons = [
 ];
 
 const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
-  const { addToCart } = useCart();
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const isCartEnabled = featureFlags.cart;
 
-  const handleAddToCart = (item: Product) => {
-    if (!isCartEnabled) return;
-    addToCart(item);
-    setIsCartOpen(true);
+  const handleAddToCart = (_item: Product) => {
+    if (!featureFlags.cart) return;
+
+    // Only add to cart if cart is enabled
+    if (featureFlags.cart) {
+      // TODO: Implement actual cart functionality when enabled
+      setIsCartOpen(true);
+    }
   };
 
   return (
@@ -139,7 +138,27 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
                   addons: defaultAddons,
                 },
               ].map((item) => (
-                <MenuItem key={item.id} item={item} onAdd={handleAddToCart} />
+                <li
+                  key={item.id}
+                  className='flex justify-between items-center border-b pb-2'
+                >
+                  <span className='font-medium text-gray-800'>
+                    {item.title}
+                  </span>
+                  <div className='flex items-center space-x-3'>
+                    <span className='text-gray-600 font-semibold'>
+                      {item.price.toFixed(2)} KM
+                    </span>
+                    {featureFlags.cart && (
+                      <button
+                        onClick={() => handleAddToCart(item)}
+                        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
+                      >
+                        +
+                      </button>
+                    )}
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
@@ -151,44 +170,40 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
             </h3>
             <ul className='space-y-3'>
               {[
-                {
-                  id: '13',
-                  title: 'Burek (1 kg)',
-                  price: 16.0,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '14',
-                  title: 'Burek sjeckani (1 kg)',
-                  price: 18.0,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '15',
-                  title: 'Sirnica (1 kg)',
-                  price: 14.0,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '16',
-                  title: 'Zeljanica (1 kg)',
-                  price: 14.0,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '17',
-                  title: 'Krompiruša (1 kg)',
-                  price: 12.0,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '18',
-                  title: 'Tikvenica (1 kg)',
-                  price: 14.0,
-                  addons: defaultAddons,
-                },
-              ].map((item) => (
-                <MenuItem key={item.id} item={item} onAdd={handleAddToCart} />
+                { title: 'Burek (1 kg)', price: 16.0 },
+                { title: 'Burek sjeckani (1 kg)', price: 18.0 },
+                { title: 'Sirnica (1 kg)', price: 14.0 },
+                { title: 'Zeljanica (1 kg)', price: 14.0 },
+                { title: 'Krompiruša (1 kg)', price: 12.0 },
+                { title: 'Tikvenica (1 kg)', price: 14.0 },
+              ].map((item, index) => (
+                <li
+                  key={index}
+                  className='flex justify-between items-center border-b pb-2'
+                >
+                  <span className='font-medium text-gray-800'>
+                    {item.title}
+                  </span>
+                  <div className='flex items-center space-x-3'>
+                    <span className='text-gray-600 font-semibold'>
+                      {item.price.toFixed(2)} KM
+                    </span>
+                    {featureFlags.cart && (
+                      <button
+                        onClick={() =>
+                          handleAddToCart({
+                            ...item,
+                            id: `pite-${index}`,
+                            addons: defaultAddons,
+                          })
+                        }
+                        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
+                      >
+                        +
+                      </button>
+                    )}
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
@@ -200,38 +215,39 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
             </h3>
             <ul className='space-y-3'>
               {[
-                {
-                  id: '19',
-                  title: 'Doner oval',
-                  price: 8.0,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '20',
-                  title: 'Doner veliki',
-                  price: 8.0,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '21',
-                  title: 'Doner srednji',
-                  price: 7.0,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '22',
-                  title: 'Doner mali',
-                  price: 5.5,
-                  addons: defaultAddons,
-                },
-                {
-                  id: '23',
-                  title: 'Doner tortilja',
-                  price: 6.0,
-                  addons: defaultAddons,
-                },
-              ].map((item) => (
-                <MenuItem key={item.id} item={item} onAdd={handleAddToCart} />
+                { title: 'Doner oval', price: 8.0 },
+                { title: 'Doner veliki', price: 8.0 },
+                { title: 'Doner srednji', price: 7.0 },
+                { title: 'Doner mali', price: 5.5 },
+                { title: 'Doner tortilja', price: 6.0 },
+              ].map((item, index) => (
+                <li
+                  key={index}
+                  className='flex justify-between items-center border-b pb-2'
+                >
+                  <span className='font-medium text-gray-800'>
+                    {item.title}
+                  </span>
+                  <div className='flex items-center space-x-3'>
+                    <span className='text-gray-600 font-semibold'>
+                      {item.price.toFixed(2)} KM
+                    </span>
+                    {featureFlags.cart && (
+                      <button
+                        onClick={() =>
+                          handleAddToCart({
+                            ...item,
+                            id: `doner-${index}`,
+                            addons: defaultAddons,
+                          })
+                        }
+                        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
+                      >
+                        +
+                      </button>
+                    )}
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
@@ -243,48 +259,61 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
             </h3>
             <ul className='space-y-3'>
               {[
-                { id: '24', title: 'Pomfrit', price: 3.0 },
-                { id: '25', title: 'Kajmak', price: 1.0 },
-                { id: '26', title: 'Senf', price: 0.5 },
-                { id: '27', title: 'Majoneza', price: 0.5 },
-                { id: '28', title: 'Kečap', price: 0.5 },
-              ].map((item) => (
-                <MenuItem key={item.id} item={item} onAdd={handleAddToCart} />
+                { title: 'Pomfrit', price: 3.0 },
+                { title: 'Kajmak', price: 1.0 },
+                { title: 'Senf', price: 0.5 },
+                { title: 'Majoneza', price: 0.5 },
+                { title: 'Kečap', price: 0.5 },
+              ].map((item, index) => (
+                <li
+                  key={index}
+                  className='flex justify-between items-center border-b pb-2'
+                >
+                  <span className='font-medium text-gray-800'>
+                    {item.title}
+                  </span>
+                  <div className='flex items-center space-x-3'>
+                    <span className='text-gray-600 font-semibold'>
+                      {item.price.toFixed(2)} KM
+                    </span>
+                    {featureFlags.cart && (
+                      <button
+                        onClick={() =>
+                          handleAddToCart({
+                            ...item,
+                            id: `prilog-${index}`,
+                            addons: [],
+                          })
+                        }
+                        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
+                      >
+                        +
+                      </button>
+                    )}
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
         </div>
       </div>
 
-      {isCartEnabled && (
-        <CartModal isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      {/* Cart Modal - only show when cart is enabled */}
+      {featureFlags.cart && isCartOpen && (
+        <div className='fixed inset-0 bg-black bg-opacity-50 z-[60] flex justify-center items-center'>
+          <div className='bg-white p-6 rounded-lg max-w-md w-full mx-4'>
+            <h3 className='text-lg font-bold mb-4'>Dodano u korpu!</h3>
+            <button
+              onClick={() => setIsCartOpen(false)}
+              className='w-full bg-yellow-500 hover:bg-yellow-600 text-black py-2 px-4 rounded'
+            >
+              Zatvori
+            </button>
+          </div>
+        </div>
       )}
     </>
   );
 };
-
-// Komponenta za prikaz jednog jela
-const MenuItem = ({
-  item,
-  onAdd,
-}: {
-  item: Product;
-  onAdd: (item: Product) => void;
-}) => (
-  <li className='flex justify-between items-center border-b pb-2'>
-    <span className='font-medium text-gray-800'>{item.title}</span>
-    <div className='flex items-center space-x-3'>
-      <span className='text-gray-600 font-semibold'>
-        {item.price.toFixed(2)} KM
-      </span>
-      <button
-        onClick={() => onAdd(item)}
-        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
-      >
-        +
-      </button>
-    </div>
-  </li>
-);
 
 export default MenuDrawer;
