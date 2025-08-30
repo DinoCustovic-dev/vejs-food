@@ -3,6 +3,8 @@
 import React, { createContext, ReactNode, useContext, useState } from 'react';
 import { v4 as uuid } from 'uuid';
 
+import { featureFlags } from '@/constant/config';
+
 import { CartItem, Product } from '@/types/types';
 
 // Tip za context state
@@ -18,6 +20,7 @@ interface CartContextType {
     increment: boolean,
   ) => void;
   clearCart: () => void;
+  isCartEnabled: boolean;
 }
 
 // Kreiranje context-a
@@ -26,8 +29,10 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 // Provider komponenta
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const isCartEnabled = featureFlags.cart;
 
   const addToCart = (product: Product) => {
+    if (!isCartEnabled) return;
     setCartItems((prevItems) => [
       ...prevItems,
       {
@@ -47,10 +52,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const removeFromCart = (id: string) => {
+    if (!isCartEnabled) return;
     setCartItems((prevItems) => prevItems.filter((item) => item.id !== id));
   };
 
   const incrementQuantity = (id: string) => {
+    if (!isCartEnabled) return;
     setCartItems((prevItems) =>
       prevItems.map((item) =>
         item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
@@ -59,6 +66,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const decrementQuantity = (id: string) => {
+    if (!isCartEnabled) return;
     setCartItems((prevItems) =>
       prevItems.map((item) =>
         item.id === id && item.quantity > 1
@@ -73,6 +81,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     addonId: string,
     increment: boolean,
   ) => {
+    if (!isCartEnabled) return;
     setCartItems((prevItems) =>
       prevItems.map((item) => {
         if (item.id === itemId) {
@@ -96,6 +105,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const clearCart = () => {
+    if (!isCartEnabled) return;
     setCartItems([]);
   };
 
@@ -109,6 +119,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         decrementQuantity,
         updateAddonQuantity,
         clearCart,
+        isCartEnabled,
       }}
     >
       {children}

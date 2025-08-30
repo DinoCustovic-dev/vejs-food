@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FaBars, FaShoppingCart } from 'react-icons/fa';
 
+import { useCart } from '@/context/CartContext';
+
 import CartModal from './CartModal';
 import MenuDrawer from './MenuDrawer';
 
@@ -17,6 +19,7 @@ const NavBar = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { isCartEnabled } = useCart();
 
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
@@ -81,20 +84,24 @@ const NavBar = () => {
               Jelovnik
             </button>
           </li>
-          <li>
-            <ShoppingCartIcon
-              className='text-2xl cursor-pointer hover:text-stone-300 transition-colors'
-              onClick={toggleCart}
-            />
-          </li>
+          {isCartEnabled && (
+            <li>
+              <ShoppingCartIcon
+                className='text-2xl cursor-pointer hover:text-stone-300 transition-colors'
+                onClick={toggleCart}
+              />
+            </li>
+          )}
         </ul>
 
         {/* Mobilni meni */}
         <div className='flex items-center md:hidden space-x-4'>
-          <ShoppingCartIcon
-            className='text-2xl cursor-pointer hover:text-stone-300 transition-colors'
-            onClick={toggleCart}
-          />
+          {isCartEnabled && (
+            <ShoppingCartIcon
+              className='text-2xl cursor-pointer hover:text-stone-300 transition-colors'
+              onClick={toggleCart}
+            />
+          )}
           <button
             onClick={toggleMenu}
             className='hover:text-stone-300 transition-colors'

@@ -12,9 +12,9 @@ interface CartModalProps {
 }
 
 const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
-  const { cartItems } = useCart();
+  const { cartItems, isCartEnabled } = useCart();
 
-  if (!isOpen) return null;
+  if (!isOpen || !isCartEnabled) return null;
 
   return (
     <div

@@ -22,7 +22,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
   price,
   addons = ['Ketchup', 'Salad'], // 👈 Default prilozi
 }) => {
-  const { addToCart } = useCart();
+  const { addToCart, isCartEnabled } = useCart();
 
   const handleAddToCart = () => {
     const product: Product = {
@@ -50,12 +50,14 @@ const ProductCard: React.FC<ProductCardProps> = ({
         <p className='text-gray-600 mb-4'>{description}</p>
         <div className='flex justify-between items-center'>
           <span className='text-red-500 font-bold'>{price} KM</span>
-          <button
-            onClick={handleAddToCart}
-            className='bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-3 rounded'
-          >
-            Dodaj u korpu
-          </button>
+          {isCartEnabled && (
+            <button
+              onClick={handleAddToCart}
+              className='bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-3 rounded'
+            >
+              Dodaj u korpu
+            </button>
+          )}
         </div>
       </div>
     </div>

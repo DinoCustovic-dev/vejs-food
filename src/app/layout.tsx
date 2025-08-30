@@ -6,6 +6,7 @@ import '@/styles/globals.css';
 import '@/styles/colors.css';
 
 import { siteConfig } from '@/constant/config';
+import { featureFlags } from '@/constant/config';
 import { CartProvider } from '@/context/CartContext';
 
 // !STARTERCONF Change these default meta
@@ -54,9 +55,13 @@ export default function RootLayout({
 }) {
   return (
     <html>
-      <CartProvider>
+      {featureFlags.cart ? (
+        <CartProvider>
+          <body>{children}</body>
+        </CartProvider>
+      ) : (
         <body>{children}</body>
-      </CartProvider>
+      )}
     </html>
   );
 }
