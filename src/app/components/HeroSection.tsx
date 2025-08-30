@@ -1,8 +1,18 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 
 const HeroSection = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <div
       className='relative h-screen bg-cover bg-center bg-no-repeat'
@@ -16,7 +26,7 @@ const HeroSection = () => {
       {/* Content */}
       <div className='relative z-10 flex flex-col h-full bg-gradient-to-b from-transparent to-black bg-opacity-30'>
         {/* Navigation */}
-        <nav className='flex justify-between items-center px-6 py-4 bg-gradient-to-r from-stone-800/90 to-stone-600/90 text-white shadow-lg backdrop-blur-sm'>
+        <nav className='relative flex justify-between items-center px-6 py-4 bg-gradient-to-r from-stone-800/90 to-stone-600/90 text-white shadow-lg backdrop-blur-sm'>
           <div className='text-2xl font-bold tracking-wider'>Vejs</div>
           <ul className='hidden md:flex space-x-8 items-center'>
             <li>
@@ -52,13 +62,19 @@ const HeroSection = () => {
               </a>
             </li>
             <li>
-              <button className='bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg transition-colors duration-300 font-medium'>
+              <button
+                onClick={() => scrollToSection('menu')}
+                className='bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg transition-colors duration-300 font-medium'
+              >
                 Jelovnik
               </button>
             </li>
           </ul>
           <div className='flex items-center md:hidden space-x-4'>
-            <button className='hover:text-yellow-400 transition-colors duration-300'>
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className='hover:text-yellow-400 transition-colors duration-300'
+            >
               <svg
                 stroke='currentColor'
                 fill='currentColor'
@@ -73,6 +89,54 @@ const HeroSection = () => {
               </svg>
             </button>
           </div>
+
+          {/* Mobile Menu Dropdown - positioned below navigation */}
+          {isMobileMenuOpen && (
+            <div className='absolute top-full left-0 right-0 bg-stone-800/95 text-white shadow-lg backdrop-blur-sm z-50 border-t border-stone-600'>
+              <ul className='py-2'>
+                <li className='px-6 py-3 hover:bg-stone-700/50 transition-colors duration-300 border-b border-stone-700/50'>
+                  <a
+                    href='#home'
+                    className='block hover:text-yellow-400 transition-colors duration-300'
+                  >
+                    Početna
+                  </a>
+                </li>
+                <li className='px-6 py-3 hover:bg-stone-700/50 transition-colors duration-300 border-b border-stone-700/50'>
+                  <a
+                    href='#menu'
+                    className='block hover:text-yellow-400 transition-colors duration-300'
+                  >
+                    Proizvodi
+                  </a>
+                </li>
+                <li className='px-6 py-3 hover:bg-stone-700/50 transition-colors duration-300 border-b border-stone-700/50'>
+                  <a
+                    href='#gallery'
+                    className='block hover:text-yellow-400 transition-colors duration-300'
+                  >
+                    Galerija
+                  </a>
+                </li>
+                <li className='px-6 py-3 hover:bg-stone-700/50 transition-colors duration-300 border-b border-stone-700/50'>
+                  <a
+                    href='#contact'
+                    className='block hover:text-yellow-400 transition-colors duration-300'
+                  >
+                    Kontakt
+                  </a>
+                </li>
+                <li className='px-6 py-3'>
+                  <button
+                    onClick={() => scrollToSection('menu')}
+                    className='w-full text-left bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg transition-colors duration-300 font-medium'
+                  >
+                    Jelovnik
+                  </button>
+                </li>
+              </ul>
+            </div>
+          )}
         </nav>
 
         {/* Hero Content */}
@@ -92,10 +156,16 @@ const HeroSection = () => {
 
             {/* Call to Action Buttons */}
             <div className='flex flex-col sm:flex-row gap-4 justify-center items-center'>
-              <button className='bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl'>
+              <button
+                onClick={() => scrollToSection('menu')}
+                className='bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl'
+              >
                 Pogledajte Jelovnik
               </button>
-              <button className='bg-transparent hover:bg-white hover:text-black text-white font-bold py-4 px-8 rounded-full text-lg border-2 border-white transition-all duration-300 transform hover:scale-105'>
+              <button
+                onClick={() => scrollToSection('contact')}
+                className='bg-transparent hover:bg-white hover:text-black text-white font-bold py-4 px-8 rounded-full text-lg border-2 border-white transition-all duration-300 transform hover:scale-105'
+              >
                 Kontaktirajte Nas
               </button>
             </div>

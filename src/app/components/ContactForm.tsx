@@ -11,7 +11,6 @@ const ContactForm = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement form submission logic
     // Form data is ready for submission
   };
 
@@ -42,7 +41,6 @@ const ContactForm = () => {
         </div>
 
         <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 items-start'>
-          {/* Contact Information */}
           <div className='space-y-8'>
             <div>
               <h3 className='text-2xl font-bold text-orange-800 mb-4'>
@@ -74,7 +72,7 @@ const ContactForm = () => {
                   <div>
                     <p className='font-medium text-orange-900'>Adresa</p>
                     <p className='text-orange-700'>
-                      Sarajevo, Bosna i Hercegovina
+                      Džemala Bijedića 41, Sarajevo 71000
                     </p>
                   </div>
                 </div>
@@ -97,7 +95,7 @@ const ContactForm = () => {
                   </div>
                   <div>
                     <p className='font-medium text-orange-900'>Telefon</p>
-                    <p className='text-orange-700'>+387 33 XXX XXX</p>
+                    <p className='text-orange-700'>033 618-810</p>
                   </div>
                 </div>
 
@@ -131,20 +129,16 @@ const ContactForm = () => {
               </h3>
               <div className='space-y-2 text-orange-700'>
                 <p>
-                  <span className='font-medium'>Ponedeljak - Petak:</span> 08:00
-                  - 22:00
+                  <span className='font-medium'>Ponedeljak - Subota:</span>{' '}
+                  07:00 - 20:00
                 </p>
                 <p>
-                  <span className='font-medium'>Subota:</span> 09:00 - 23:00
-                </p>
-                <p>
-                  <span className='font-medium'>Nedelja:</span> 10:00 - 21:00
+                  <span className='font-medium'>Nedelja:</span> Zatvoreno
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Contact Form */}
           <div className='bg-white rounded-2xl shadow-xl p-8 border border-orange-100'>
             <form onSubmit={handleSubmit} className='space-y-6'>
               <div>
