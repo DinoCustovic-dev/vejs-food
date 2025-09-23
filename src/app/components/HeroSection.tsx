@@ -142,13 +142,13 @@ const HeroSection = () => {
         {/* Hero Content */}
         <div className='flex-grow flex flex-col justify-center items-center text-center px-4 text-white'>
           <div className='max-w-4xl mx-auto'>
-            <h1 className='text-5xl md:text-7xl font-bold mb-6 leading-tight'>
+            <h1 className='text-5xl md:text-7xl font-display font-bold mb-6 leading-tight'>
               <span className='text-orange-400'>Vejs</span> Pite
             </h1>
-            <h2 className='text-3xl md:text-5xl font-bold mb-4'>
+            <h2 className='text-3xl md:text-5xl font-display font-bold mb-4'>
               Od 1983. godine
             </h2>
-            <p className='text-xl md:text-2xl mb-8 text-gray-200 leading-relaxed'>
+            <p className='text-xl md:text-2xl mb-8 text-gray-200 leading-relaxed font-primary'>
               Pite, roštilj i doneri na jednom mjestu.
               <br className='hidden md:block' />
               Autentični ukusi Bosne i Hercegovine.
@@ -158,13 +158,13 @@ const HeroSection = () => {
             <div className='flex flex-col sm:flex-row gap-4 justify-center items-center'>
               <button
                 onClick={() => scrollToSection('menu')}
-                className='bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl'
+                className='bg-orange-500 hover:bg-orange-600 text-white font-primary font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl'
               >
                 Pogledajte Jelovnik
               </button>
               <button
                 onClick={() => scrollToSection('contact')}
-                className='bg-transparent hover:bg-white hover:text-black text-white font-bold py-4 px-8 rounded-full text-lg border-2 border-white transition-all duration-300 transform hover:scale-105'
+                className='bg-transparent hover:bg-white hover:text-black text-white font-primary font-bold py-4 px-8 rounded-full text-lg border-2 border-white transition-all duration-300 transform hover:scale-105'
               >
                 Kontaktirajte Nas
               </button>

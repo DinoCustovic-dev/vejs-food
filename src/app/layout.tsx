@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { Playfair_Display, Source_Sans_Pro } from 'next/font/google';
 import * as React from 'react';
 
 import '@/styles/globals.css';
@@ -8,6 +9,19 @@ import '@/styles/colors.css';
 import { siteConfig } from '@/constant/config';
 import { featureFlags } from '@/constant/config';
 import { CartProvider } from '@/context/CartContext';
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair-display',
+  display: 'swap',
+});
+
+const sourceSansPro = Source_Sans_Pro({
+  subsets: ['latin'],
+  weight: ['200', '300', '400', '600', '700', '900'],
+  variable: '--font-source-sans-pro',
+  display: 'swap',
+});
 
 // !STARTERCONF Change these default meta
 // !STARTERCONF Look at @/constant/config to change them
@@ -54,13 +68,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html>
+    <html className={`${playfairDisplay.variable} ${sourceSansPro.variable}`}>
       {featureFlags.cart ? (
         <CartProvider>
-          <body>{children}</body>
+          <body className='font-sans'>{children}</body>
         </CartProvider>
       ) : (
-        <body>{children}</body>
+        <body className='font-sans'>{children}</body>
       )}
     </html>
   );

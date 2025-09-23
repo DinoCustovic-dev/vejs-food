@@ -6,7 +6,15 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        primary: ['Inter', ...defaultTheme.fontFamily.sans],
+        primary: [
+          'var(--font-source-sans-pro)',
+          ...defaultTheme.fontFamily.sans,
+        ],
+        display: [
+          'var(--font-playfair-display)',
+          ...defaultTheme.fontFamily.serif,
+        ],
+        sans: ['var(--font-source-sans-pro)', ...defaultTheme.fontFamily.sans],
       },
       colors: {
         primary: {

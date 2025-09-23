@@ -31,10 +31,10 @@ const ContactForm = () => {
     >
       <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='text-center mb-12'>
-          <h2 className='text-4xl md:text-5xl font-bold text-orange-900 mb-4'>
+          <h2 className='text-4xl md:text-5xl font-display font-bold text-orange-900 mb-4'>
             Kontaktirajte Nas
           </h2>
-          <p className='text-xl text-orange-700 max-w-2xl mx-auto'>
+          <p className='text-xl text-orange-700 max-w-2xl mx-auto font-primary'>
             Imate pitanja ili želite da se informišete o našim uslugama? Javite
             nam se i odgovorićemo vam u najkraćem roku.
           </p>
@@ -43,7 +43,7 @@ const ContactForm = () => {
         <div className='grid grid-cols-1 lg:grid-cols-2 gap-12 items-start'>
           <div className='space-y-8'>
             <div>
-              <h3 className='text-2xl font-bold text-orange-800 mb-4'>
+              <h3 className='text-2xl font-display font-bold text-orange-800 mb-4'>
                 Informacije o Restoranu
               </h3>
               <div className='space-y-4'>
@@ -129,7 +129,7 @@ const ContactForm = () => {
             </div>
 
             <div>
-              <h3 className='text-2xl font-bold text-orange-800 mb-4'>
+              <h3 className='text-2xl font-display font-bold text-orange-800 mb-4'>
                 Radno Vrijeme
               </h3>
               <div className='space-y-2 text-orange-700'>

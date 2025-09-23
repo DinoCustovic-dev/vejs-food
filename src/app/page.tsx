@@ -31,10 +31,10 @@ export default function HomePage() {
       >
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='text-center mb-16'>
-            <h2 className='text-4xl md:text-5xl font-bold text-orange-900 mb-4'>
+            <h2 className='text-4xl md:text-5xl font-display font-bold text-orange-900 mb-4'>
               Naš Jelovnik
             </h2>
-            <p className='text-xl text-orange-700 max-w-3xl mx-auto'>
+            <p className='text-xl text-orange-700 max-w-3xl mx-auto font-primary'>
               Otkrijte autentične ukuse Bosne i Hercegovine. Svako jelo je
               pripremljeno sa ljubavlju i tradicijom.
             </p>
@@ -45,7 +45,7 @@ export default function HomePage() {
             {/* Jela sa Roštilja */}
             <div className='menu-category'>
               <div className='text-center mb-12'>
-                <h3 className='text-3xl font-bold text-orange-800 mb-2'>
+                <h3 className='text-3xl font-display font-bold text-orange-800 mb-2'>
                   Jela sa Roštilja
                 </h3>
                 <div className='w-24 h-1 bg-orange-500 mx-auto rounded-full shadow-lg'></div>
@@ -78,7 +78,7 @@ export default function HomePage() {
             {/* Pite */}
             <div className='menu-category'>
               <div className='text-center mb-12'>
-                <h3 className='text-3xl font-bold text-amber-800 mb-2'>
+                <h3 className='text-3xl font-display font-bold text-amber-800 mb-2'>
                   Tradicionalne Pite
                 </h3>
                 <div className='w-24 h-1 bg-amber-500 mx-auto rounded-full shadow-lg'></div>
@@ -111,7 +111,9 @@ export default function HomePage() {
             {/* Doneri */}
             <div className='menu-category'>
               <div className='text-center mb-12'>
-                <h3 className='text-3xl font-bold text-red-800 mb-2'>Doneri</h3>
+                <h3 className='text-3xl font-display font-bold text-red-800 mb-2'>
+                  Doneri
+                </h3>
                 <div className='w-24 h-1 bg-red-500 mx-auto rounded-full shadow-lg'></div>
               </div>
               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
@@ -142,7 +144,7 @@ export default function HomePage() {
             {/* Dodatni Prilozi */}
             <div className='menu-category'>
               <div className='text-center mb-12'>
-                <h3 className='text-3xl font-bold text-green-800 mb-2'>
+                <h3 className='text-3xl font-display font-bold text-green-800 mb-2'>
                   Dodatni Prilozi
                 </h3>
                 <div className='w-24 h-1 bg-green-500 mx-auto rounded-full shadow-lg'></div>
