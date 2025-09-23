@@ -75,11 +75,10 @@ const Gallery = () => {
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='text-center mb-16'>
           <h2 className='text-4xl md:text-5xl font-bold text-white mb-4'>
-            Galerija Naših Jela
+            Galerija
           </h2>
           <p className='text-xl text-orange-100 max-w-3xl mx-auto'>
-            Pogledajte kako izgledaju naša jela pripremljena sa ljubavlju i
-            pažljivošću
+            Pogledajte naše prostorije i atmosferu restorana
           </p>
         </div>
 

@@ -12,22 +12,20 @@ const Footer = () => {
         </div>
         <div className='flex space-x-4 mb-4 md:mb-0'>
           <a
-            href='#'
+            href='https://www.facebook.com/p/Restoran-Vejs-Sarajevo-100083685660987/'
+            target='_blank'
+            rel='noopener noreferrer'
             className='hover:text-orange-300 transition-colors duration-300'
           >
             Facebook
           </a>
           <a
-            href='#'
+            href='https://www.instagram.com/vejssss/'
+            target='_blank'
+            rel='noopener noreferrer'
             className='hover:text-orange-300 transition-colors duration-300'
           >
             Instagram
-          </a>
-          <a
-            href='#'
-            className='hover:text-orange-300 transition-colors duration-300'
-          >
-            Twitter
           </a>
         </div>
       </div>

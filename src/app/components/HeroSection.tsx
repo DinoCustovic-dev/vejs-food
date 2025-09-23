@@ -162,12 +162,12 @@ const HeroSection = () => {
               >
                 Pogledajte Jelovnik
               </button>
-              <a
-                href='tel:+38733618810'
-                className='bg-transparent hover:bg-white hover:text-black text-white font-bold py-4 px-8 rounded-full text-lg border-2 border-white transition-all duration-300 transform hover:scale-105 inline-block'
+              <button
+                onClick={() => scrollToSection('contact')}
+                className='bg-transparent hover:bg-white hover:text-black text-white font-bold py-4 px-8 rounded-full text-lg border-2 border-white transition-all duration-300 transform hover:scale-105'
               >
-                Pozovite nas: 033 618-810
-              </a>
+                Kontaktirajte Nas
+              </button>
             </div>
           </div>
         </div>
