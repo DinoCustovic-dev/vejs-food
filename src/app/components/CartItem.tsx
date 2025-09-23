@@ -40,7 +40,7 @@ const CartItem: React.FC<CartItemProps> = ({ item }) => {
         </div>
 
         {/* Cijena */}
-        <span className='font-semibold text-yellow-600'>
+        <span className='font-semibold text-orange-600'>
           {(item.price * item.quantity).toFixed(2)} KM
         </span>
 
@@ -58,7 +58,7 @@ const CartItem: React.FC<CartItemProps> = ({ item }) => {
         <div className='mt-3'>
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className='text-yellow-600 hover:text-yellow-700 text-sm flex items-center space-x-2 hover:underline'
+            className='text-orange-600 hover:text-orange-700 text-sm flex items-center space-x-2 hover:underline'
           >
             <span>{isExpanded ? 'Sakrij Priloge' : 'Prikaži Priloge'}</span>
             {isExpanded ? '▲' : '▼'}

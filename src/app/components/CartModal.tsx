@@ -28,12 +28,12 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
         {/* Dugme za zatvaranje */}
         <button
           onClick={onClose}
-          className='absolute top-4 right-4 text-gray-500 hover:text-yellow-600 transition-colors rounded-full p-2 hover:bg-gray-100'
+          className='absolute top-4 right-4 text-gray-500 hover:text-orange-600 transition-colors rounded-full p-2 hover:bg-gray-100'
         >
           ✕
         </button>
 
-        <div className='bg-yellow-500 text-black p-6 rounded-t-xl'>
+        <div className='bg-orange-500 text-white p-6 rounded-t-xl'>
           <h2 className='text-2xl font-bold'>Vaša Korpa</h2>
         </div>
 
@@ -54,7 +54,7 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
           <div className='mt-6 flex justify-end'>
             <button
               onClick={() => void 0}
-              className='bg-yellow-500 hover:bg-yellow-600 text-black py-3 px-6 rounded-full font-semibold transition-colors shadow-md hover:shadow-lg'
+              className='bg-orange-500 hover:bg-orange-600 text-white py-3 px-6 rounded-full font-semibold transition-colors shadow-md hover:shadow-lg'
             >
               Naruči
             </button>

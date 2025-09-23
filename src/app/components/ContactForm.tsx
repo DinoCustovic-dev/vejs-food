@@ -27,7 +27,7 @@ const ContactForm = () => {
   return (
     <section
       id='contact'
-      className='py-16 bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50'
+      className='py-16 bg-gradient-to-br from-orange-50 via-orange-100 to-orange-200'
     >
       <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='text-center mb-12'>

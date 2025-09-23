@@ -32,7 +32,7 @@ const HeroSection = () => {
             <li>
               <a
                 href='#home'
-                className='hover:text-yellow-400 transition-colors duration-300'
+                className='hover:text-orange-400 transition-colors duration-300'
               >
                 Početna
               </a>
@@ -40,7 +40,7 @@ const HeroSection = () => {
             <li>
               <a
                 href='#menu'
-                className='hover:text-yellow-400 transition-colors duration-300'
+                className='hover:text-orange-400 transition-colors duration-300'
               >
                 Proizvodi
               </a>
@@ -48,7 +48,7 @@ const HeroSection = () => {
             <li>
               <a
                 href='#gallery'
-                className='hover:text-yellow-400 transition-colors duration-300'
+                className='hover:text-orange-400 transition-colors duration-300'
               >
                 Galerija
               </a>
@@ -56,7 +56,7 @@ const HeroSection = () => {
             <li>
               <a
                 href='#contact'
-                className='hover:text-yellow-400 transition-colors duration-300'
+                className='hover:text-orange-400 transition-colors duration-300'
               >
                 Kontakt
               </a>
@@ -64,7 +64,7 @@ const HeroSection = () => {
             <li>
               <button
                 onClick={() => scrollToSection('menu')}
-                className='bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg transition-colors duration-300 font-medium'
+                className='bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors duration-300 font-medium'
               >
                 Jelovnik
               </button>
@@ -73,7 +73,7 @@ const HeroSection = () => {
           <div className='flex items-center md:hidden space-x-4'>
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className='hover:text-yellow-400 transition-colors duration-300'
+              className='hover:text-orange-400 transition-colors duration-300'
             >
               <svg
                 stroke='currentColor'
@@ -97,7 +97,7 @@ const HeroSection = () => {
                 <li className='px-6 py-3 hover:bg-stone-700/50 transition-colors duration-300 border-b border-stone-700/50'>
                   <a
                     href='#home'
-                    className='block hover:text-yellow-400 transition-colors duration-300'
+                    className='block hover:text-orange-400 transition-colors duration-300'
                   >
                     Početna
                   </a>
@@ -105,7 +105,7 @@ const HeroSection = () => {
                 <li className='px-6 py-3 hover:bg-stone-700/50 transition-colors duration-300 border-b border-stone-700/50'>
                   <a
                     href='#menu'
-                    className='block hover:text-yellow-400 transition-colors duration-300'
+                    className='block hover:text-orange-400 transition-colors duration-300'
                   >
                     Proizvodi
                   </a>
@@ -113,7 +113,7 @@ const HeroSection = () => {
                 <li className='px-6 py-3 hover:bg-stone-700/50 transition-colors duration-300 border-b border-stone-700/50'>
                   <a
                     href='#gallery'
-                    className='block hover:text-yellow-400 transition-colors duration-300'
+                    className='block hover:text-orange-400 transition-colors duration-300'
                   >
                     Galerija
                   </a>
@@ -121,7 +121,7 @@ const HeroSection = () => {
                 <li className='px-6 py-3 hover:bg-stone-700/50 transition-colors duration-300 border-b border-stone-700/50'>
                   <a
                     href='#contact'
-                    className='block hover:text-yellow-400 transition-colors duration-300'
+                    className='block hover:text-orange-400 transition-colors duration-300'
                   >
                     Kontakt
                   </a>
@@ -129,7 +129,7 @@ const HeroSection = () => {
                 <li className='px-6 py-3'>
                   <button
                     onClick={() => scrollToSection('menu')}
-                    className='w-full text-left bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg transition-colors duration-300 font-medium'
+                    className='w-full text-left bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition-colors duration-300 font-medium'
                   >
                     Jelovnik
                   </button>
@@ -143,7 +143,7 @@ const HeroSection = () => {
         <div className='flex-grow flex flex-col justify-center items-center text-center px-4 text-white'>
           <div className='max-w-4xl mx-auto'>
             <h1 className='text-5xl md:text-7xl font-bold mb-6 leading-tight'>
-              <span className='text-yellow-400'>Vejs</span> Pite
+              <span className='text-orange-400'>Vejs</span> Pite
             </h1>
             <h2 className='text-3xl md:text-5xl font-bold mb-4'>
               Od 1983. godine
@@ -158,7 +158,7 @@ const HeroSection = () => {
             <div className='flex flex-col sm:flex-row gap-4 justify-center items-center'>
               <button
                 onClick={() => scrollToSection('menu')}
-                className='bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl'
+                className='bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-8 rounded-full text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl'
               >
                 Pogledajte Jelovnik
               </button>

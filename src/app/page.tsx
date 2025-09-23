@@ -27,7 +27,7 @@ export default function HomePage() {
       {/* Modern Menu Section - Updated colors to match food images */}
       <section
         id='menu'
-        className='py-16 bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50'
+        className='py-16 bg-gradient-to-br from-orange-50 via-orange-100 to-orange-200'
       >
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='text-center mb-16'>

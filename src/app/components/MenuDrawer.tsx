@@ -47,7 +47,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
           isOpen ? 'translate-x-0' : 'translate-x-full'
         } z-[50] overflow-y-auto`}
       >
-        <div className='p-4 border-b bg-yellow-500 text-black flex justify-between items-center'>
+        <div className='p-4 border-b bg-orange-500 text-white flex justify-between items-center'>
           <h2 className='text-2xl font-bold'>Jelovnik</h2>
           <button
             onClick={onClose}
@@ -60,7 +60,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
         <div className='p-4 space-y-6 bg-white'>
           {/* JELA SA ROŠTILJA */}
           <div>
-            <h3 className='text-xl font-bold text-yellow-600 border-b-2 border-yellow-500 pb-2 mb-4'>
+            <h3 className='text-xl font-bold text-orange-600 border-b-2 border-orange-500 pb-2 mb-4'>
               Jela sa roštilja
             </h3>
             <ul className='space-y-3'>
@@ -152,7 +152,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
                     {featureFlags.cart && (
                       <button
                         onClick={() => handleAddToCart(item)}
-                        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
+                        className='bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-full transition-colors'
                       >
                         +
                       </button>
@@ -165,7 +165,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
 
           {/* PITE */}
           <div>
-            <h3 className='text-xl font-bold text-yellow-600 border-b-2 border-yellow-500 pb-2 mb-4'>
+            <h3 className='text-xl font-bold text-orange-600 border-b-2 border-orange-500 pb-2 mb-4'>
               Pite
             </h3>
             <ul className='space-y-3'>
@@ -197,7 +197,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
                             addons: defaultAddons,
                           })
                         }
-                        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
+                        className='bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-full transition-colors'
                       >
                         +
                       </button>
@@ -210,7 +210,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
 
           {/* DONERI */}
           <div>
-            <h3 className='text-xl font-bold text-yellow-600 border-b-2 border-yellow-500 pb-2 mb-4'>
+            <h3 className='text-xl font-bold text-orange-600 border-b-2 border-orange-500 pb-2 mb-4'>
               Doneri
             </h3>
             <ul className='space-y-3'>
@@ -241,7 +241,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
                             addons: defaultAddons,
                           })
                         }
-                        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
+                        className='bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-full transition-colors'
                       >
                         +
                       </button>
@@ -254,7 +254,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
 
           {/* DODATNI PRILOZI */}
           <div>
-            <h3 className='text-xl font-bold text-yellow-600 border-b-2 border-yellow-500 pb-2 mb-4'>
+            <h3 className='text-xl font-bold text-orange-600 border-b-2 border-orange-500 pb-2 mb-4'>
               Dodatni prilozi
             </h3>
             <ul className='space-y-3'>
@@ -285,7 +285,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
                             addons: [],
                           })
                         }
-                        className='bg-yellow-500 hover:bg-yellow-600 text-black px-3 py-1 rounded-full transition-colors'
+                        className='bg-orange-500 hover:bg-orange-600 text-white px-3 py-1 rounded-full transition-colors'
                       >
                         +
                       </button>
@@ -305,7 +305,7 @@ const MenuDrawer: React.FC<MenuDrawerProps> = ({ isOpen, onClose }) => {
             <h3 className='text-lg font-bold mb-4'>Dodano u korpu!</h3>
             <button
               onClick={() => setIsCartOpen(false)}
-              className='w-full bg-yellow-500 hover:bg-yellow-600 text-black py-2 px-4 rounded'
+              className='w-full bg-orange-500 hover:bg-orange-600 text-white py-2 px-4 rounded'
             >
               Zatvori
             </button>
