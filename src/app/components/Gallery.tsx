@@ -115,9 +115,18 @@ const Gallery = () => {
           <p className='text-orange-100 text-lg mb-6'>
             Želite li da probate naša jela?
           </p>
-          <button className='bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-colors duration-300 shadow-lg hover:shadow-xl'>
-            Naručite Sada
-          </button>
+          <a
+            href='#contact'
+            onClick={() => {
+              const element = document.getElementById('contact');
+              if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+            className='bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-colors duration-300 shadow-lg hover:shadow-xl inline-block'
+          >
+            Kontaktirajte nas
+          </a>
         </div>
       </div>
     </section>

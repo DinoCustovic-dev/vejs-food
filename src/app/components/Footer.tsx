@@ -86,8 +86,30 @@ const Footer = () => {
               </span>
             </div>
 
-            {/* Direct Link to Google Maps */}
-            <div className='mt-3'>
+            {/* Contact and Maps Links */}
+            <div className='mt-3 space-y-2'>
+              {/* Phone Link */}
+              <a
+                href='tel:+38733618810'
+                className='inline-flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors duration-300 font-medium'
+              >
+                <svg
+                  className='w-4 h-4'
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'
+                >
+                  <path
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                    strokeWidth={2}
+                    d='M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z'
+                  />
+                </svg>
+                <span>Pozovite nas: 033 618-810</span>
+              </a>
+
+              {/* Google Maps Link */}
               <a
                 href='https://www.google.com/maps/place/Vejs+Food/@43.8497402,18.3633601,17z/data=!3m1!4b1!4m6!3m5!1s0x4758c96dc2ade225:0x2fe27fb755a59e11!8m2!3d43.8497403!4d18.368231!16s%2Fg%2F11c20br5c8?entry=ttu&g_ep=EgoyMDI1MDgyNS4wIKXMDSoASAFQAw%3D%3D'
                 target='_blank'

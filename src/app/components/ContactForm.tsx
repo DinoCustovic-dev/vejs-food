@@ -35,8 +35,8 @@ const ContactForm = () => {
             Kontaktirajte Nas
           </h2>
           <p className='text-xl text-orange-700 max-w-2xl mx-auto'>
-            Imate pitanja ili želite da naručite? Javite nam se i odgovorićemo
-            vam u najkraćem roku.
+            Imate pitanja ili želite da se informišete o našim uslugama? Javite
+            nam se i odgovorićemo vam u najkraćem roku.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ const ContactForm = () => {
           <div className='space-y-8'>
             <div>
               <h3 className='text-2xl font-bold text-orange-800 mb-4'>
-                Informacije o Kontaktu
+                Informacije o Restoranu
               </h3>
               <div className='space-y-4'>
                 <div className='flex items-center space-x-3'>
@@ -95,7 +95,12 @@ const ContactForm = () => {
                   </div>
                   <div>
                     <p className='font-medium text-orange-900'>Telefon</p>
-                    <p className='text-orange-700'>033 618-810</p>
+                    <a
+                      href='tel:+38733618810'
+                      className='text-orange-700 hover:text-orange-900 transition-colors duration-300 font-medium'
+                    >
+                      033 618-810
+                    </a>
                   </div>
                 </div>
 
@@ -135,6 +140,15 @@ const ContactForm = () => {
                 <p>
                   <span className='font-medium'>Nedelja:</span> Zatvoreno
                 </p>
+                <div className='mt-4 p-3 bg-orange-100 rounded-lg border border-orange-200'>
+                  <p className='text-orange-800 font-medium text-sm'>
+                    📍 Restoran radi samo u objektu (dine-in)
+                  </p>
+                  <p className='text-orange-700 text-sm mt-1'>
+                    Za veće narudžbe, ketering ili informacije kontaktirajte nas
+                    telefonom
+                  </p>
+                </div>
               </div>
             </div>
           </div>

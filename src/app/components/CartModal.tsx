@@ -50,14 +50,20 @@ const CartModal: React.FC<CartModalProps> = ({ isOpen, onClose }) => {
             </ul>
           )}
 
-          {/* Dugme "Naruči" */}
+          {/* Dugme "Kontaktirajte nas" */}
           <div className='mt-6 flex justify-end'>
-            <button
-              onClick={() => void 0}
+            <a
+              href='#contact'
+              onClick={() => {
+                const element = document.getElementById('contact');
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
               className='bg-orange-500 hover:bg-orange-600 text-white py-3 px-6 rounded-full font-semibold transition-colors shadow-md hover:shadow-lg'
             >
-              Naruči
-            </button>
+              Kontaktirajte nas
+            </a>
           </div>
         </div>
       </div>
