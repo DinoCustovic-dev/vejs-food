@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { Playfair_Display, Source_Sans_Pro } from 'next/font/google';
+import { Inter, Playfair_Display } from 'next/font/google';
 import * as React from 'react';
 
 import '@/styles/globals.css';
@@ -16,10 +16,10 @@ const playfairDisplay = Playfair_Display({
   display: 'swap',
 });
 
-const sourceSansPro = Source_Sans_Pro({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['200', '300', '400', '600', '700', '900'],
-  variable: '--font-source-sans-pro',
+  weight: ['200', '300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -68,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html className={`${playfairDisplay.variable} ${sourceSansPro.variable}`}>
+    <html className={`${playfairDisplay.variable} ${inter.variable}`}>
       {featureFlags.cart ? (
         <CartProvider>
           <body className='font-sans'>{children}</body>

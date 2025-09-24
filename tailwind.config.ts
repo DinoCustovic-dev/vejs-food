@@ -6,15 +6,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        primary: [
-          'var(--font-source-sans-pro)',
-          ...defaultTheme.fontFamily.sans,
-        ],
+        primary: ['var(--font-inter)', ...defaultTheme.fontFamily.sans],
         display: [
           'var(--font-playfair-display)',
           ...defaultTheme.fontFamily.serif,
         ],
-        sans: ['var(--font-source-sans-pro)', ...defaultTheme.fontFamily.sans],
+        sans: ['var(--font-inter)', ...defaultTheme.fontFamily.sans],
       },
       colors: {
         primary: {
