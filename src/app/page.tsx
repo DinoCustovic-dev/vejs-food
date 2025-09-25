@@ -52,21 +52,21 @@ export default function HomePage() {
               </div>
               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
                 <ProductCard
-                  image='/images/slikamenu1.jpg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Ćevapi sa Roštilja'
                   description='Autentični ćevapi sa roštilja, pripremljeni po tradicionalnoj recepturi. Serviraju se sa lukom i domaćim lepinjama.'
                   price={12.5}
                   addons={['Luk', 'Lepinja', 'Kajmak', 'Ajvar']}
                 />
                 <ProductCard
-                  image='/images/slikamenu2.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Pileći Fileti'
                   description='Sveži pileći fileti marinirani u posebnim začinima i pečeni na roštilju. Idealno za ljubitelje lake hrane.'
                   price={14.0}
                   addons={['Pomfrit', 'Salata', 'Sos po izboru']}
                 />
                 <ProductCard
-                  image='/images/slikamenu3.jpg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Pljeskavica'
                   description='Velika pljeskavica od junetine sa roštilja, servirana sa svežim povrćem i domaćim lepinjama.'
                   price={15.5}
@@ -85,21 +85,21 @@ export default function HomePage() {
               </div>
               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
                 <ProductCard
-                  image='/images/slikamenu4.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Burek sa Mesom'
                   description='Tradicionalni burek sa svežim mesom, pripremljen po staroj recepturi. Kora je tanka i hrskava, a meso sočno.'
                   price={18.0}
                   addons={['Jogurt', 'Kajmak']}
                 />
                 <ProductCard
-                  image='/images/slikamenu5.jpg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Sirnica'
                   description='Klasik bosanske kuhinje - pita sa sirom. Savršeno balansirana između slatkog i slanog ukusa.'
                   price={16.0}
                   addons={['Jogurt', 'Kajmak']}
                 />
                 <ProductCard
-                  image='/images/vejs-slika1-strktur.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Zeljanica'
                   description='Pita sa zeljem, pripremljena sa domaćim zeljem i začinima. Idealna za vegetarijance i ljubitelje prirodnih ukusa.'
                   price={16.0}
@@ -118,21 +118,21 @@ export default function HomePage() {
               </div>
               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
                 <ProductCard
-                  image='/images/vejs-slika2-struktt.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Doner sa Piletinom'
                   description='Sveži doner sa pilećim mesom, povrćem i posebnim sosom. Servira se u lepinji ili kao obrok.'
                   price={13.5}
                   addons={['Pomfrit', 'Salata', 'Sos po izboru']}
                 />
                 <ProductCard
-                  image='/images/vejs-slika3-strukt.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Doner sa Junetinom'
                   description='Tradicionalni doner sa junetinom, mariniran u posebnim začinima. Savršen za brzu hranu sa ukusom.'
                   price={14.5}
                   addons={['Pomfrit', 'Salata', 'Sos po izboru']}
                 />
                 <ProductCard
-                  image='/images/vejs-slika4-strukt.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Doner Mix'
                   description='Kombinacija piletine i junetine u jednom doneru. Idealno za one koji žele da probaju oba ukusa.'
                   price={15.0}
@@ -151,21 +151,21 @@ export default function HomePage() {
               </div>
               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
                 <ProductCard
-                  image='/images/vejs-slika5-strukt.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Pomfrit'
                   description='Hrskavi pomfrit pripremljen od svežeg krompira. Servira se sa solju i začinima.'
                   price={4.5}
                   addons={['Kecap', 'Majoneza', 'Senf']}
                 />
                 <ProductCard
-                  image='/images/vejs-slika6-strukt.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Domaća Salata'
                   description='Sveža salata od domaćeg povrća sa posebnim prelivom. Idealna kao prilog ili samostalno jelo.'
                   price={3.5}
                   addons={['Maslinovo ulje', 'Limun', 'Začini']}
                 />
                 <ProductCard
-                  image='/images/vejs-slika7-strukt.jpeg'
+                  image='/images/Cevapi-5-kom:Pileci-fileti.jpg'
                   title='Kajmak'
                   description='Domaći kajmak pripremljen po tradicionalnoj recepturi. Savršen prilog za pite i roštilj.'
                   price={2.5}
